@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Project README</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; line-height: 1.5; padding: 24px; color: #222 }
+    h1,h2 { color: #1f4b99 }
+    code { background:#f4f4f4; padding:2px 6px; border-radius:4px }
+    .box { background:#fbfbff; border:1px solid #e6e9f5; padding:12px; border-radius:6px }
+  </style>
+</head>
+<body>
+  <h1>Project Overview</h1>
+
+  <p>This repository implements a layered .NET solution targeting <strong>.NET 10</strong>. It follows a clean, domain-driven structure separating concerns into distinct projects for easier maintenance and testing.</p>
+
+  <h2>Solution structure</h2>
+  <div class="box">
+    <ul>
+      <li><code>src/Domain/Domain.csproj</code> — Core domain model (entities, value objects, domain services, domain events).</li>
+      <li><code>src/Application/Application.csproj</code> — Application layer (use cases, application services, DTOs, interfaces to be implemented by infrastructure).</li>
+      <li><code>src/Infrastructure/Infrastructure.csproj</code> — Implementations for persistence, external integrations, repositories, and other infrastructure concerns.</li>
+      <li><code>src/SharedKernel/SharedKernel.csproj</code> — Shared types, utilities, common abstractions used across projects (exceptions, base classes, constants).</li>
+      <li><code>src/Web.Api/Web.Api.csproj</code> — ASP.NET Core Web API project exposing endpoints, composition root (dependency injection), and API-specific configuration.</li>
+      <li><code>tests/Web.ApiTests/Web.ApiTests.csproj</code> — Automated tests for the Web API (integration and/or unit tests focused on API behavior).</li>
+      <li><code>tests/ArchitectureTests/ArchitectureTests.csproj</code> — Architecture and project-level validations (rules, conventions, dependency checks).</li>
+    </ul>
+  </div>
+
+  <h2>Main features</h2>
+  <ul>
+    <li>Clear separation between domain, application, infrastructure, and presentation layers.</li>
+    <li>Pluggable infrastructure implementations (repositories, external services) that follow application-defined interfaces.</li>
+    <li>Automated tests including API tests and architecture/constraint checks.</li>
+    <li>Ready-to-run ASP.NET Core Web API configured as the entry point for the application.</li>
+  </ul>
+
+  <h2>Prerequisites</h2>
+  <ul>
+    <li><strong>.NET 10 SDK</strong> — install from <a href="https://dotnet.microsoft.com/en-us/download">Microsoft .NET download</a> and ensure <code>dotnet</code> is on your PATH.</li>
+    <li>An IDE such as <em>Visual Studio 2022/2023</em>, <em>Visual Studio Code</em>, or <em>JetBrains Rider</em> with C# support.</li>
+    <li>Optional: Docker if the solution uses containerized infrastructure (check project documentation or startup scripts).</li>
+    <li>Optional: any external services (databases, message brokers) configured in the environment or local development settings. Check project-specific configuration files (e.g., <code>appsettings.Development.json</code>).</li>
+  </ul>
+
+  <h2>Common commands</h2>
+  <div class="box">
+    <ul>
+      <li>Restore packages: <code>dotnet restore</code></li>
+      <li>Build solution: <code>dotnet build</code></li>
+      <li>Run tests: <code>dotnet test</code></li>
+      <li>Run API (from solution root): <code>dotnet run --project src/Web.Api</code></li>
+    </ul>
+  </div>
+
+  <h2>Notes</h2>
+  <ul>
+    <li>Project names and files are relative to the repository root. See each project folder for README or configuration details specific to that project.</li>
+    <li>Follow the established project conventions when adding new code: keep domain logic in <code>Domain</code>, orchestrations in <code>Application</code>, and concrete implementations in <code>Infrastructure</code>.</li>
+  </ul>
+
+  <footer>
+    <p>Generated README — adapt as needed for additional setup steps or environment-specific instructions.</p>
+  </footer>
+</body>
+</html>
